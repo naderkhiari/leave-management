@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Verification</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      background: white;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+    .container {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 30px;
+      text-align: center;
+      color: white;
+    }
+    .banner h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .banner p {
+      font-size: 16px;
+      opacity: 0.95;
+      font-weight: 400;
+    }
+    .content {
+      padding: 40px 30px;
+    }
+    .welcome-text {
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .code-container {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: center;
+    }
+    .code-label {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+    .code {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 12px;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .expiry-notice {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .expiry-notice .icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .expiry-notice p {
+      color: #92400e;
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .expiry-notice strong {
+      color: #78350f;
+      font-weight: 600;
+    }
+    .info-box {
+      background: #f0f9ff;
+      border-left: 4px solid #0ea5e9;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+    }
+    .info-box p {
+      color: #075985;
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .security-tips {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+    .security-tips h3 {
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .security-tips ul {
+      list-style: none;
+      padding: 0;
+    }
+    .security-tips li {
+      color: #475569;
+      font-size: 14px;
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .security-tips li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+      margin: 30px 0;
+    }
+    .footer {
+      background: #f8fafc;
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+    }
+    .footer-brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .footer-text {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .footer-links {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .footer-links a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 12px;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    @media only screen and (max-width: 600px) {
+      body {
+        padding: 20px 10px;
+      }
+      .banner h1 {
+        font-size: 24px;
+      }
+      .code {
+        font-size: 36px;
+        letter-spacing: 8px;
+      }
+      .content {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="logo">🔐</div>
+    </div>
+    
+    <div class="container">
+      <div class="banner">
+        <h1>Verify Your Account</h1>
+        <p>Complete your registration to get started</p>
+      </div>
+      
+      <div class="content">
+        <p class="welcome-text">
+          Welcome to <strong>Leave Management System</strong>!<br>
+          Thank you for registering with us. To complete your registration and secure your account, please use the verification code below.
+        </p>
+        
+        <div class="code-container">
+          <div class="code-label">Your Verification Code</div>
+          <div class="code">{{CODE}}</div>
+        </div>
+        
+        <div class="expiry-notice">
+          <span class="icon">⏱️</span>
+          <p>This verification code will expire in <strong>10 minutes</strong>. Please verify your account promptly.</p>
+        </div>
+        
+        <div class="info-box">
+          <p>💡 If you didn't request this code, please ignore this email or contact our support team if you have concerns about your account security.</p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="security-tips">
+          <h3>🛡️ Security Tips</h3>
+          <ul>
+            <li>Never share your verification code with anyone</li>
+            <li>Our team will never ask for your verification code</li>
+            <li>Always verify the sender's email address</li>
+            <li>Report suspicious emails to our security team</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer">
+        <div class="footer-brand">Leave Management System</div>
+        <p class="footer-text">
+          Modern workforce management solution<br>
+          &copy; 2026 Leave Management System. All rights reserved.
+        </p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
