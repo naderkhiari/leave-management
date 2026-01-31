@@ -244,11 +244,9 @@ function EmployeeDashboard() {
           </select>
           <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
             <option value="">Tous les types</option>
-            <option value="Congé annuel">Congé annuel</option>
-            <option value="Congé maladie">Congé maladie</option>
-            <option value="Congé sans solde">Congé sans solde</option>
-            <option value="Congé maternité">Congé maternité</option>
-            <option value="Congé paternité">Congé paternité</option>
+            <option value="annual">Congé annuel</option>
+            <option value="sick">Congé maladie</option>
+            <option value="unpaid">Congé sans solde</option>
           </select>
           {(search || statusFilter || typeFilter) && (
             <button className="btn-clear-e" onClick={clearFilters}>
